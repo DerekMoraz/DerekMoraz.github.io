@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Derek Eliam Herrera Mora | Portafolio Académico</title>
+  
+  <!-- Tipografía moderna: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              950: '#060913',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- BARRA DE NAVEGACIÓN FIJA -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+    <nav class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#inicio" class="font-display font-bold text-lg tracking-tight text-white flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span>Derek Herrera</span>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <div class="hidden sm:flex items-center gap-8 text-sm font-medium text-slate-400">
+        <a href="#inicio" class="hover:text-emerald-400 transition-colors">Inicio</a>
+        <a href="#acreditaciones" class="hover:text-emerald-400 transition-colors">Acreditaciones</a>
+        <a href="#proyectos" class="hover:text-emerald-400 transition-colors">Proyectos</a>
+      </div>
+
+      <!-- Botón Menú Móvil -->
+      <button id="mobile-menu-btn" class="sm:hidden p-2 text-slate-400 hover:text-white" aria-label="Abrir menú">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </nav>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden sm:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 space-y-3">
+      <a href="#inicio" class="block text-sm font-medium text-slate-300 hover:text-emerald-400">Inicio</a>
+      <a href="#acreditaciones" class="block text-sm font-medium text-slate-300 hover:text-emerald-400">Acreditaciones</a>
+      <a href="#proyectos" class="block text-sm font-medium text-slate-300 hover:text-emerald-400">Proyectos</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 pt-28 pb-20 space-y-28">
+
+    <!-- ==========================================
+         1. SECCIÓN INICIO
+    =========================================== -->
+    <section id="inicio" class="scroll-mt-28">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+        
+        <!-- Columna Foto -->
+        <div class="md:col-span-4 flex justify-center md:justify-start">
+          <div class="relative group">
+            <div class="absolute -inset-1 bg-gradient-to-tr from-emerald-500 to-sky-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
+            <img 
+              src="https://ui-avatars.com/api/?name=Derek+Herrera&background=0f172a&color=34d399&size=400&font-size=0.35&bold=true" 
+              alt="Foto de perfil de Derek Eliam Herrera Mora" 
+              class="relative w-56 h-56 sm:w-64 sm:h-64 object-cover rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl"
+            />
+          </div>
+        </div>
+
+        <!-- Columna Información -->
+        <div class="md:col-span-8 space-y-5 text-center md:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            <span>Ingeniería en Inteligencia Artificial · Ibero CDMX</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Derek Eliam Herrera Mora
+          </h1>
+
+          <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Estudiante universitario apasionado por la inteligencia artificial, el modelado computacional y los fundamentos matemáticos detrás de la tecnología. Enfocado en la resolución analítica de problemas y el aprendizaje continuo para construir soluciones con impacto real.
+          </p>
+
+          <!-- Botones de Contacto -->
+          <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <button 
+              onclick="copiarCorreo()" 
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-emerald-500/10 cursor-pointer"
+            >
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>derekeliamm@icloud.com</span>
+              <i data-lucide="copy" class="w-3.5 h-3.5 opacity-75"></i>
+            </button>
+
+            <a 
+              href="https://github.com/DerekMoraz" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-medium text-sm transition-colors"
+            >
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>GitHub</span>
+            </a>
+
+            <a 
+              href="https://www.linkedin.com/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-medium text-sm transition-colors"
+            >
+              <i data-lucide="linkedin" class="w-4 h-4 text-sky-400"></i>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. SECCIÓN ACREDITACIONES
+    =========================================== -->
+    <section id="acreditaciones" class="scroll-mt-28 space-y-8">
+      <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Acreditaciones y Certificaciones</h2>
+          <p class="text-slate-400 text-sm mt-1">Formación complementaria, insignias técnicas y reconocimientos académicos.</p>
+        </div>
+      </div>
+
+      <div id="grid-acreditaciones" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==========================================
+         3. SECCIÓN PROYECTOS
+    =========================================== -->
+    <section id="proyectos" class="scroll-mt-28 space-y-8">
+      <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Proyectos</h2>
+          <p class="text-slate-400 text-sm mt-1">Repositorio evolutivo de prácticas y desarrollo de software durante la licenciatura.</p>
+        </div>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 w-fit">
+          <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+          Programación
+        </span>
+      </div>
+
+      <div id="grid-proyectos" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-slate-900 py-8 text-center text-xs text-slate-500">
+    <p>© 2026 Derek Eliam Herrera Mora · Ingeniería en Inteligencia Artificial · Ibero CDMX</p>
+  </footer>
+
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) AL COPIAR CORREO -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 border border-emerald-500/40 text-emerald-300 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span>Correo copiado al portapapeles</span>
+  </div>
+
+  <!-- MODAL PARA VER DETALLES DE PROYECTOS O CERTIFICADOS -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 space-y-4 shadow-2xl relative">
+      <button onclick="cerrarModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <span id="modal-badge" class="inline-block px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"></span>
+      <h3 id="modal-titulo" class="font-display text-xl font-bold text-white"></h3>
+      <p id="modal-fecha" class="text-xs text-slate-400"></p>
+      <div id="modal-contenido" class="text-sm text-slate-300 leading-relaxed space-y-3 border-t border-slate-800 pt-4"></div>
+      <div id="modal-acciones" class="pt-4 flex justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    const acreditacionesData = [
+      {
+        titulo: "Acreditación Técnica Akamai",
+        emisor: "Akamai Technologies · Coursera",
+        fecha: "2026 · Realizada",
+        destacada: true,
+        proximamente: false,
+        estadoCertificado: "Acreditación concluida — Coursera aún no me ha proporcionado el certificado oficial.",
+        descripcion: "Fundamentos de infraestructura en la nube, redes de entrega de contenido (CDN), seguridad en el borde (Edge) y optimización web.",
+        detalles: "Acreditación de Akamai cursada a través de Coursera y completada satisfactoriamente. Nota: Coursera aún no ha proporcionado el documento/certificado oficial; se anexará en este espacio en cuanto sea emitido.",
+        enlaceCredencial: ""
+      },
+      {
+        titulo: "Próximas Acreditaciones de Licenciatura",
+        emisor: "Ingeniería en IA · Ibero CDMX",
+        fecha: "Próximamente",
+        destacada: false,
+        proximamente: true,
+        estadoCertificado: "",
+        descripcion: "Espacio reservado para futuras certificaciones en inteligencia artificial, ciencia de datos e infraestructura cloud a lo largo de la carrera.",
+        detalles: "",
+        enlaceCredencial: ""
+      }
+    ];
+
+    const proyectosData = [
+      {
+        titulo: "Simulación de Montecarlo: Plan de Retiro",
+        categoria: "Programación",
+        fecha: "2026 · Python",
+        tags: ["Python", "NumPy", "Matplotlib", "Montecarlo", "Dataclasses"],
+        descripcion: "Simulador estocástico vectorizado en Python que modela 10,000 escenarios financieros a largo plazo para evaluar la sostenibilidad de un plan de retiro ajustado por inflación.",
+        detalles: `
+          <p>Proyecto desarrollado en Python para simular 10,000 trayectorias de ahorro y retiro a lo largo de 60 años utilizando el método de Montecarlo:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
+            <li><strong>Modelado Estocástico:</strong> Generación de rendimientos anuales mediante una distribución <em>lognormal</em> calibrada a partir de rendimiento esperado y volatilidad usando <code>np.random.default_rng</code>.</li>
+            <li><strong>Cálculo Vectorizado:</strong> Simulación simultánea de todas las trayectorias año con año utilizando matrices en <code>NumPy</code>.</li>
+            <li><strong>Poder Adquisitivo Real:</strong> Ajuste continuo por inflación acumulada para expresar resultados y retiros en pesos constantes de hoy.</li>
+            <li><strong>Análisis Estadístico y Visualización:</strong> Cálculo de probabilidad de éxito, edad mediana de agotamiento, percentiles (P10 a P90) y generación de gráficas de abanico e histogramas con <code>Matplotlib</code>.</li>
+          </ul>
+        `,
+        codigoMuestra: `@dataclass
+class Parametros:
+    edad_actual: int = 30
+    edad_retiro: int = 65
+    edad_final: int = 90
+    saldo_inicial: float = 100_000
+    aportacion_anual: float = 60_000
+    retiro_anual_hoy: float = 300_000
+    rendimiento_medio: float = 0.08
+    volatilidad: float = 0.15
+    inflacion: float = 0.04
+    n_simulaciones: int = 10_000
+    semilla: int = 42`,
+        githubUrl: "https://github.com/DerekMoraz/montecarlo"
+      }
+    ];
+
+    function renderAcreditaciones() {
+      const grid = document.getElementById('grid-acreditaciones');
+      grid.innerHTML = acreditacionesData.map((item, idx) => `
+        <article class="rounded-2xl p-6 flex flex-col justify-between transition-all ${
+          item.destacada 
+            ? 'bg-gradient-to-b from-slate-900 to-slate-900/60 border border-emerald-500/40 shadow-lg shadow-emerald-500/5' 
+            : 'bg-slate-900/40 border border-slate-800/80 opacity-80'
+        }">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-md ${
+                item.destacada 
+                  ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20' 
+                  : 'bg-slate-800 text-slate-400'
+              }">
+                <i data-lucide="${item.proximamente ? 'clock' : 'award'}" class="w-3.5 h-3.5"></i>
+                ${item.fecha}
+              </span>
+              ${item.destacada ? '<span class="text-[11px] uppercase tracking-wider font-semibold text-emerald-400">Realizada</span>' : ''}
+            </div>
+
+            <h3 class="font-display text-lg font-bold text-white leading-snug">${item.titulo}</h3>
+            <p class="text-xs font-medium text-slate-400">${item.emisor}</p>
+            <p class="text-sm text-slate-300 leading-relaxed pt-1">${item.descripcion}</p>
+
+            ${item.estadoCertificado ? `
+              <div class="mt-3 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-start gap-2 text-xs text-amber-300">
+                <i data-lucide="hourglass" class="w-4 h-4 shrink-0 mt-0.5 text-amber-400"></i>
+                <span>${item.estadoCertificado}</span>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="pt-6">
+            ${item.proximamente 
+              ? `<span class="inline-flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+                  <i data-lucide="lock" class="w-3.5 h-3.5"></i> Disponible próximamente
+                 </span>`
+              : `<button onclick="abrirModalAcreditacion(${idx})" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-white text-xs font-semibold transition-colors cursor-pointer">
+                  <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                  Ver Estado y Detalles
+                 </button>`
+            }
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderProyectos() {
+      const grid = document.getElementById('grid-proyectos');
+      grid.innerHTML = proyectosData.map((proj, idx) => `
+        <article class="rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 p-6 flex flex-col justify-between transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span class="text-emerald-400 font-medium">${proj.categoria}</span>
+              <span>${proj.fecha}</span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white">${proj.titulo}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">${proj.descripcion}</p>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              ${proj.tags.map(tag => `
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-300 text-xs">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-6 mt-4 border-t border-slate-800/80 flex items-center gap-3">
+            <a href="${proj.githubUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium transition-colors">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i>
+              Ver Código
+            </a>
+            <button onclick="abrirModalProyecto(${idx})" class="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 text-xs font-medium transition-colors cursor-pointer">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              Ver Detalles
+            </button>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function copiarCorreo() {
+      navigator.clipboard.writeText('derekeliamm@icloud.com');
+      const toast = document.getElementById('toast');
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function abrirModalAcreditacion(idx) {
+      const item = acreditacionesData[idx];
+      document.getElementById('modal-badge').textContent = item.emisor;
+      document.getElementById('modal-titulo').textContent = item.titulo;
+      document.getElementById('modal-fecha').textContent = `Estado: ${item.fecha}`;
+      document.getElementById('modal-contenido').innerHTML = `
+        <p>${item.detalles}</p>
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs">
+          <strong>Nota:</strong> Aún no me han proporcionado el certificado en Coursera.
+        </div>
+      `;
+      document.getElementById('modal-acciones').innerHTML = `
+        <button onclick="cerrarModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium cursor-pointer">Cerrar</button>
+      `;
+      mostrarModal();
+    }
+
+    function abrirModalProyecto(idx) {
+      const proj = proyectosData[idx];
+      document.getElementById('modal-badge').textContent = proj.categoria;
+      document.getElementById('modal-titulo').textContent = proj.titulo;
+      document.getElementById('modal-fecha').textContent = proj.fecha;
+      document.getElementById('modal-contenido').innerHTML = `
+        ${proj.detalles}
+        ${proj.codigoMuestra ? `
+          <div class="pt-2">
+            <p class="text-xs font-semibold text-slate-400 mb-1.5">Fragmento de configuración del modelo (Python):</p>
+            <pre class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-emerald-300 overflow-x-auto font-mono">${proj.codigoMuestra}</pre>
+          </div>
+        ` : ''}
+      `;
+      document.getElementById('modal-acciones').innerHTML = `
+        <button onclick="cerrarModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-medium cursor-pointer">Cerrar</button>
+        <a href="${proj.githubUrl}" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-semibold">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i> Ver en GitHub
+        </a>
+      `;
+      mostrarModal();
+      lucide.createIcons();
+    }
+
+    function mostrarModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function cerrarModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    renderAcreditaciones();
+    renderProyectos();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
